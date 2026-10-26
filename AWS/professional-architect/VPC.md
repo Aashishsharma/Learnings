@@ -230,15 +230,22 @@
 - So we can access private EC2 from BH, but still private EC2 cannot access internet - see in the image - the ping command failed
 - Soultion - use **NAT instances**   
 
-### NAT instances
+### What is NAT
+
+[!NOTE]
+> **VVIP** - - **NAT Gateway** translates the **private IP address of a resource to a public IP address** for outbound internet communication.  
+
+### NAT Gateway
+
 ![alt text](../PNG/NAT.PNG "Title")  
-- NAT is another EC2 living in public subnet
+- NAT instance (not NAT Gateway) is another EC2 living in public subnet
 - It re-writes the Source and Dest IP at packet levels hence Source / Destination check of IPs at EC2 level must be disabled  
 - NAT instances are getting decommissioned
 - There is a pre-configured AMI available for NAT instances
 - **Disadvantages**
 - 1. It is not highly available / scalable
 - 2. Traffic bandwidth depends on your EC2 instance type
+- 3. More cost, because we need to pay cost for NAT instance, data processed and NAT instance will connect to IGW, so we will need IGW as well, and then pay price for IGW as well
 
 #### Configuring NAT instances
 1. Launch EC2 - select NAT AMI from AWS or Marketplace
